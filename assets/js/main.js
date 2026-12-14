@@ -1,5 +1,5 @@
 /* ====== CONFIGURACIÓN: cambia estos datos por los reales de Rinsytek ====== */
-const CONFIG={email:'rinsytek@gmail.com',whatsapp:'56987450301',whatsappTexto:'Hola, quiero conocer las soluciones de Rinsytek'};
+const CONFIG={email:'rinsytek@gmail.com',whatsapp:'56961769722',whatsappTexto:'Hola, quiero conocer las soluciones de Rinsytek'};
 /* ========================================================================= */
 document.documentElement.classList.add('js');
 document.querySelectorAll('[data-email]').forEach(a=>a.href='mailto:'+CONFIG.email);
