@@ -12,7 +12,7 @@ burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burge
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-/* Videos reales: escribe la ruta de un MP4 (video/demo.mp4) o un enlace de YouTube en data-video de cada .vframe */
+/* Videos reales: escribe la ruta de un MP4 (video/mi-video.mp4) o un enlace de YouTube en data-video de cada .vframe */
 document.querySelectorAll('.vframe').forEach(f=>{const src=(f.dataset.video||'').trim();if(!src)return;
  const b=f.querySelector('.vbody');b.innerHTML='';const y=src.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
  if(y){const i=document.createElement('iframe');i.src='https://www.youtube.com/embed/'+y[1];i.allow='accelerometer;autoplay;encrypted-media;picture-in-picture';i.allowFullscreen=true;b.appendChild(i)}

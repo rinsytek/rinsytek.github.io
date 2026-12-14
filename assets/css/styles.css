@@ -66,7 +66,7 @@ section{padding:92px 0}
 .ex .ic{width:40px;height:40px;border-radius:11px}.ex .ic svg{width:20px;height:20px}
 .ex h4{font-family:Sora,sans-serif;font-size:15px;line-height:1.3}.ex p{font-size:13.5px;color:var(--muted);flex:1}
 .ex .for{font-size:12px;color:var(--brand);font-weight:600;background:#E4EEFF;border-radius:8px;padding:4px 9px;align-self:flex-start}
-.ex a.demo{font-size:13px;font-weight:700;color:var(--brand);display:inline-flex;gap:6px;align-items:center}.ex a.demo svg{width:15px;height:15px}
+.ex a.dash-link{font-size:13px;font-weight:700;color:var(--brand);display:inline-flex;gap:6px;align-items:center}.ex a.dash-link svg{width:15px;height:15px}
 .more{margin-top:18px;font-size:14px;color:var(--muted)}.more a{color:var(--brand);font-weight:600;margin-right:12px}
 .vframe{border-radius:18px;overflow:hidden;background:#0A1B3D;box-shadow:0 36px 70px -24px rgba(7,21,48,.55);border:1px solid rgba(255,255,255,.08)}
 .vbar{display:flex;align-items:center;gap:6px;padding:12px 14px;background:rgba(255,255,255,.04)}.vbar span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}.vbar em{margin-left:10px;font-style:normal;font-size:12px;color:#9FB3D6}
