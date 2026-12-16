@@ -1,11 +1,13 @@
 /* ====== CONFIGURACIÓN: cambia estos datos por los reales de Rinsytek ====== */
-const CONFIG={email:'contacto@rinsytek.cl',whatsapp:'56961769722',whatsappTexto:'Hola, quiero conocer las soluciones de Rinsytek'};
+const CONFIG={email:'contacto@rinsytek.cl',whatsapp:'56961769722',whatsappTexto:'Hola, quiero conocer las soluciones de Rinsytek',instagram:'https://www.instagram.com/rinsytek.cl/',instagramTexto:'@rinsytek.cl'};
 /* ========================================================================= */
 document.documentElement.classList.add('js');
 document.querySelectorAll('[data-email]').forEach(a=>a.href='mailto:'+CONFIG.email);
 document.querySelectorAll('[data-email-text]').forEach(s=>s.textContent=CONFIG.email);
 document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(CONFIG.whatsappTexto));
 document.querySelectorAll('[data-wa-text]').forEach(s=>s.textContent='+'+CONFIG.whatsapp);
+document.querySelectorAll('[data-ig]').forEach(a=>a.href=CONFIG.instagram);
+document.querySelectorAll('[data-ig-text]').forEach(s=>s.textContent=CONFIG.instagramTexto);
 document.getElementById('yr').textContent=new Date().getFullYear();
 const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
 burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
