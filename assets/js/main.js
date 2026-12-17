@@ -1,5 +1,5 @@
 /* ====== CONFIGURACIÓN: cambia estos datos por los reales de Rinsytek ====== */
-const CONFIG={email:'contacto@rinsytek.cl',whatsapp:'56961769722',whatsappTexto:'Hola, quiero conocer las soluciones de Rinsytek',instagram:'https://www.instagram.com/rinsytek/',instagramTexto:'Rinsytek'};
+const CONFIG={email:'contacto@rinsytek.cl',whatsapp:'56961769722',whatsappTexto:'Hola, quiero conocer las soluciones de Rinsytek',instagram:'https://www.instagram.com/rinsytek/',instagramTexto:'Rinsytek',apiUrl:'https://rinsytek-backend-rinsytek.vercel.app'};
 /* ========================================================================= */
 document.documentElement.classList.add('js');
 document.querySelectorAll('[data-email]').forEach(a=>a.href='mailto:'+CONFIG.email);
@@ -21,6 +21,42 @@ document.querySelectorAll('.vframe').forEach(f=>{const src=(f.dataset.video||'')
  else{const v=document.createElement('video');v.src=src;v.controls=true;v.playsInline=true;v.preload='metadata';b.appendChild(v)}
  const c=f.querySelector('.vctl');if(c)c.style.display='none'});
 document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()=>{const s=document.querySelector('select[name=servicio]');if(s)[...s.options].forEach(o=>{if(o.text===a.dataset.svc)s.value=o.text})}));
-document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
- const body=`Nombre: ${d.get('nombre')}\nEmpresa: ${d.get('empresa')||'-'}\nCorreo: ${d.get('correo')}\nTeléfono: ${d.get('tel')||'-'}\nInterés: ${d.get('servicio')}\n\n${d.get('msg')}`;
- location.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Consulta desde el sitio web · '+d.get('servicio'))+'&body='+encodeURIComponent(body)});
+document.getElementById('cf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const btn=e.target.querySelector('button[type="submit"]');
+ const txtOriginal=btn.innerHTML;
+ btn.disabled=true;
+ btn.innerHTML='Enviando…';
+ const d=new FormData(e.target);
+ const payload={
+  nombre:d.get('nombre'),
+  empresa:d.get('empresa')||'',
+  correo:d.get('correo'),
+  telefono:d.get('tel')||'',
+  servicio:d.get('servicio'),
+  mensaje:d.get('msg')
+ };
+ try{
+  const res=await fetch(CONFIG.apiUrl+'/api/contacto',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(payload)
+  });
+  if(res.ok){
+   e.target.reset();
+   btn.innerHTML=txtOriginal;
+   btn.disabled=false;
+   const fine=e.target.querySelector('.fine');
+   fine.textContent='¡Mensaje enviado! Nos contactaremos contigo a la brevedad.';
+   fine.className='fine form-msg ok';
+  }else{
+   throw new Error('Error del servidor');
+  }
+ }catch(err){
+  btn.innerHTML=txtOriginal;
+  btn.disabled=false;
+  const fine=e.target.querySelector('.fine');
+  fine.textContent='Hubo un error al enviar. Intenta de nuevo o escríbenos por WhatsApp.';
+  fine.className='fine form-msg error';
+ }
+});
