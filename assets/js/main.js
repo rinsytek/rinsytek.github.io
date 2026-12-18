@@ -1,5 +1,5 @@
 /* ====== CONFIGURACIÓN: cambia estos datos por los reales de Rinsytek ====== */
-const CONFIG={email:'contacto@rinsytek.cl',whatsapp:'56961769722',whatsappTexto:'Hola, quiero conocer las soluciones de Rinsytek',instagram:'https://www.instagram.com/rinsytek/',instagramTexto:'Rinsytek',apiUrl:'https://rinsytek-backend-rinsytek.vercel.app'};
+const CONFIG={email:'contacto@rinsytek.cl',whatsapp:'56961769722',whatsappTexto:'Hola, quiero conocer las soluciones de Rinsytek',instagram:'https://www.instagram.com/rinsytek/',instagramTexto:'Rinsytek',apiUrl:'https://rinsytek-backend.vercel.app'};
 /* ========================================================================= */
 document.documentElement.classList.add('js');
 document.querySelectorAll('[data-email]').forEach(a=>a.href='mailto:'+CONFIG.email);
